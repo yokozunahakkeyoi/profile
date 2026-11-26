@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第8回 JavaScript の練習</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-6">
+  <!-- 第8回 演習B の練習用ページ（ももたろうは架空の人物です） -->
+  <h1 class="text-2xl font-bold mb-4">ももたろうの趣味</h1>
+  <p>きびだんごを作るのが好きです。</p>
+
+  <button id="more-btn" class="btn btn-primary my-4">もっと見る</button>
+
+  <p id="more-text" class="hidden">
+    休みの日は、犬・さる・きじと山を歩いています。
+  </p>
+
+  <script>
+    // ① どのボタン：id が more-btn のボタンを探す
+    const moreBtn = document.getElementById('more-btn');
+    // 隠しておく段落（id が more-text）を探す
+    const moreText = document.getElementById('more-text');
+
+    // ② 押されたら：ボタンがクリックされたときに、次の中身を動かす
+    moreBtn.addEventListener('click', () => {
+      // ③ 何をする：段落の hidden（隠す）を付けたり外したりする
+      moreText.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
