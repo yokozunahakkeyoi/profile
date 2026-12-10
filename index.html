@@ -7,27 +7,54 @@
   <!-- Tailwind CSS & daisyUI CDN -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 雲の吹き出し（思考バブル）用のカスタムスタイル */
+    .thought-cloud {
+      position: relative;
+      border-radius: 9999px;
+    }
+    /* 上（名前の方向）に向かう小さな丸い粒（尻尾） */
+    .thought-cloud::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: inherit;
+      border: inherit;
+    }
+    .thought-cloud::after {
+      content: "";
+      position: absolute;
+      top: -22px;
+      left: calc(50% - 8px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: inherit;
+      border: inherit;
+    }
+  </style>
 </head>
 <body class="bg-base-300 min-h-screen flex flex-col text-base-content font-sans">
 
   <!-- ナビゲーションバー -->
   <header class="navbar bg-base-100/80 backdrop-blur border-b border-primary/20 sticky top-0 z-50 px-4 sm:px-8 shadow-lg shadow-primary/5">
     <div class="flex-1">
-      <a href="#" class="btn btn-ghost tracking-wider bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent inline-flex items-baseline gap-0.5">
-        <span class="text-2xl">🤧</span>
-        <span class="text-sm font-medium">へ</span>
-        <span class="text-2xl font-black">っ</span>
-        <span class="text-xs font-light">く</span>
-        <span class="text-xl font-bold">しょ</span>
-        <span class="text-base font-extrabold">ん</span>
+      <a href="#" class="btn btn-ghost text-lg font-bold tracking-wider bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent inline-flex items-center gap-1.5">
+        <span class="text-xl">🤧</span>
+        <span>へっくしょん</span>
       </a>
     </div>
     <nav class="flex-none">
-      <ul class="menu menu-horizontal px-1 gap-1 items-center">
-        <li><a href="#about" class="text-xs font-normal hover:text-secondary">ひとこと</a></li>
-        <li><a href="#favorites" class="text-base font-extrabold hover:text-accent">好きなもの</a></li>
-        <li><a href="#learning" class="text-xs font-semibold hover:text-primary">学び</a></li>
-        <li><a href="#works" class="text-sm font-bold hover:text-warning">制作物</a></li>
+      <ul class="menu menu-horizontal px-1 gap-1 items-center text-sm font-medium">
+        <li><a href="#about" class="hover:text-secondary">ひとこと</a></li>
+        <li><a href="#favorites" class="hover:text-accent">好きなもの</a></li>
+        <li><a href="#learning" class="hover:text-primary">学び</a></li>
+        <li><a href="#works" class="hover:text-warning">制作物</a></li>
       </ul>
     </nav>
   </header>
@@ -42,20 +69,22 @@
           <span class="text-5xl font-black select-none text-white drop-shadow">へ</span>
         </div>
       </div>
-      <div>
-        <!-- バラバラな文字サイズ -->
-        <h1 class="tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent flex items-baseline justify-center gap-1">
-          <span class="text-2xl font-light">へ</span>
-          <span class="text-5xl font-black">っ</span>
-          <span class="text-xl font-semibold">く</span>
-          <span class="text-4xl font-extrabold">しょ</span>
-          <span class="text-3xl font-bold">ん</span>
+      <div class="flex flex-col items-center">
+        <!-- 統一したメインタイトル -->
+        <h1 class="text-4xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+          へっくしょん
         </h1>
-        <p class="mt-2 tracking-wider flex items-center justify-center gap-1 text-secondary">
-          <span class="text-lg font-black">W</span>
-          <span class="text-xs font-normal">eb</span>
-          <span class="text-xl font-bold">制作</span>
-          <span class="text-xs opacity-70">勉強中...</span>
+
+        <!-- 名前の下の雲マーク吹き出し -->
+        <div class="mt-7 mb-2">
+          <div class="thought-cloud bg-base-100 border-2 border-accent/70 px-6 py-2.5 shadow-lg shadow-accent/20 inline-flex items-center gap-1.5 text-sm font-bold text-base-content">
+            <span class="text-base">☁️</span>
+            <span>今日も<span class="text-accent">お祈り</span>するぞ</span>
+          </div>
+        </div>
+
+        <p class="mt-2 text-sm font-medium tracking-wider text-secondary">
+          Web制作 勉強中...
         </p>
       </div>
     </section>
@@ -63,19 +92,13 @@
     <!-- 1. ひとこと -->
     <section id="about" class="card bg-base-100 border border-primary/30 shadow-lg shadow-primary/10">
       <div class="card-body">
-        <h2 class="card-title border-b border-base-content/10 pb-2 mb-2 flex items-baseline gap-2 text-primary">
-          <span class="text-2xl">💬</span>
-          <span class="text-xl font-black">ひと</span>
-          <span class="text-xs font-light tracking-widest text-base-content/60">こと</span>
+        <h2 class="card-title text-2xl font-bold border-b border-base-content/10 pb-2 mb-2 flex items-center gap-2 text-primary">
+          <span>💬</span>
+          <span>ひとこと</span>
         </h2>
         <div class="alert bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 border border-secondary/40 py-4 shadow-inner">
-          <p class="leading-relaxed flex flex-wrap items-baseline gap-1 text-secondary-content">
-            <span class="text-2xl font-black">おはよう</span>
-            <span class="text-xs font-medium">ございます。</span>
-            <span class="text-sm font-semibold">本日は</span>
-            <span class="text-2xl font-extrabold text-accent">お日柄</span>
-            <span class="text-xs">も</span>
-            <span class="text-lg font-bold">よく</span>
+          <p class="text-base font-medium leading-relaxed text-secondary-content">
+            おはようございます。本日は<span class="font-bold text-accent">お日柄</span>もよく
           </p>
         </div>
       </div>
@@ -83,28 +106,21 @@
 
     <!-- 2. 好きなもの -->
     <section id="favorites" class="space-y-4">
-      <h2 class="flex items-baseline gap-2 text-accent">
-        <span class="text-3xl">⭐</span>
-        <span class="text-3xl font-black">好</span>
-        <span class="text-sm font-bold">きな</span>
-        <span class="text-2xl font-extrabold">もの</span>
+      <h2 class="text-2xl font-bold flex items-center gap-2 text-accent">
+        <span>⭐</span>
+        <span>好きなもの</span>
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <!-- ランニング -->
         <article class="card bg-base-100 border-2 border-primary/40 hover:border-primary shadow-lg hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-1">
           <div class="card-body">
-            <div class="text-5xl mb-1 filter drop-shadow">🏃‍♂️</div>
-            <h3 class="card-title text-primary flex items-baseline gap-1">
-              <span class="text-2xl font-black">ラン</span>
-              <span class="text-sm font-medium">ニング</span>
+            <div class="text-4xl mb-1 filter drop-shadow">🏃‍♂️</div>
+            <h3 class="card-title text-xl font-bold text-primary">
+              ランニング
             </h3>
-            <p class="text-base-content/80 mt-2 leading-relaxed">
-              <span class="text-xs">夏では</span>
-              <span class="text-xl font-bold text-primary">汗</span>
-              <span class="text-xs">かくことが</span>
-              <span class="text-lg font-extrabold text-base-content">達成感</span>
-              <span class="text-xs">になっています。</span>
+            <p class="text-sm text-base-content/80 mt-2 leading-relaxed">
+              夏では<span class="font-bold text-primary">汗</span>かくことが<span class="font-bold text-base-content">達成感</span>になっています。
             </p>
           </div>
         </article>
@@ -112,16 +128,13 @@
         <!-- 方舟 -->
         <article class="card bg-base-100 border-2 border-secondary/40 hover:border-secondary shadow-lg hover:shadow-secondary/30 transition-all duration-300 hover:-translate-y-1">
           <div class="card-body">
-            <div class="text-3xl mb-1 filter drop-shadow">📖</div>
-            <h3 class="card-title text-secondary flex items-baseline gap-1">
-              <span class="text-sm font-semibold">方</span>
-              <span class="text-3xl font-black">舟</span>
+            <div class="text-4xl mb-1 filter drop-shadow">📖</div>
+            <h3 class="card-title text-xl font-bold text-secondary">
+              方舟
             </h3>
-            <p class="text-base-content/80 mt-2 leading-relaxed">
-              <span class="text-xs font-light">ミステリー</span>
-              <span class="text-base font-bold">小説</span>
-              <span class="text-xs">が好きです。</span>
-              <span class="block mt-2 text-xl font-black text-secondary tracking-wider">犯人は誰だ</span>
+            <p class="text-sm text-base-content/80 mt-2 leading-relaxed">
+              ミステリー小説が好きです。
+              <span class="block mt-2 font-bold text-secondary">犯人は誰だ</span>
             </p>
           </div>
         </article>
@@ -130,16 +143,12 @@
         <article class="card bg-base-100 border-2 border-accent/40 hover:border-accent shadow-lg hover:shadow-accent/30 transition-all duration-300 hover:-translate-y-1">
           <div class="card-body">
             <div class="text-4xl mb-1 filter drop-shadow">🙏</div>
-            <h3 class="card-title text-accent flex items-baseline gap-1">
-              <span class="text-3xl font-extrabold">神</span>
-              <span class="text-xs font-normal">に</span>
-              <span class="text-xl font-bold">祈る</span>
+            <h3 class="card-title text-xl font-bold text-accent">
+              神に祈る
             </h3>
-            <p class="text-base-content/80 mt-2 leading-relaxed">
-              <span class="text-xs">私は</span>
-              <span class="text-lg font-bold text-accent">神</span>
-              <span class="text-xs">を信じているので毎日お仏壇にお祈りをしている</span>
-              <span class="inline-block mt-1 text-xs font-mono text-accent/80 tracking-tighter">I'm believe in <span class="text-base font-black text-accent">"god"</span></span>
+            <p class="text-sm text-base-content/80 mt-2 leading-relaxed">
+              私は<span class="font-bold text-accent">神</span>を信じているので毎日お仏壇にお祈りをしている
+              <span class="block mt-1 font-mono text-xs text-accent/80">I'm believe in <span class="font-bold text-accent">"god"</span></span>
             </p>
           </div>
         </article>
@@ -150,32 +159,30 @@
     <!-- 3. 最近学んでいること -->
     <section id="learning" class="card bg-base-100 border border-secondary/30 shadow-lg shadow-secondary/10">
       <div class="card-body">
-        <h2 class="card-title border-b border-base-content/10 pb-2 mb-3 flex items-baseline gap-2 text-secondary">
-          <span class="text-xl">📚</span>
-          <span class="text-2xl font-black">最近</span>
-          <span class="text-xs font-medium">学んでいる</span>
-          <span class="text-lg font-bold">こと</span>
+        <h2 class="card-title text-2xl font-bold border-b border-base-content/10 pb-2 mb-3 flex items-center gap-2 text-secondary">
+          <span>📚</span>
+          <span>最近学んでいること</span>
         </h2>
         <ul class="space-y-3">
-          <li class="p-3 bg-base-200/80 rounded-lg border border-primary/30 flex flex-row items-baseline justify-between shadow-sm">
-            <div class="flex items-baseline gap-2">
-              <span class="badge badge-primary text-xs font-bold shadow">Step 1</span>
-              <span class="text-xl font-black text-base-content">HTML</span>
-              <span class="text-xs text-base-content/70">と</span>
-              <span class="text-base font-bold text-primary">CSS</span>
-              <span class="text-xs text-base-content/60">の読み方</span>
+          <li class="p-3 bg-base-200/80 rounded-lg border border-primary/30 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2 text-base font-bold">
+              <span class="badge badge-primary text-xs font-bold shadow">Topic 1</span>
+              <span class="text-base-content">日経平均株価の<span class="text-primary">リアルチャート</span></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="badge badge-outline badge-primary text-xs">値動き</span>
+              <span class="badge badge-outline badge-accent text-xs">📈 市場分析</span>
             </div>
           </li>
-          <li class="p-3 bg-base-200/80 rounded-lg border border-secondary/30 flex flex-row items-baseline justify-between shadow-sm">
-            <div class="flex items-baseline gap-2">
-              <span class="badge badge-secondary text-xs font-bold shadow">Step 2</span>
-              <span class="text-2xl font-black text-secondary">daisyUI</span>
-              <span class="text-xs font-normal text-base-content/70">の部品</span>
+          <li class="p-3 bg-base-200/80 rounded-lg border border-secondary/30 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2 text-base font-bold">
+              <span class="badge badge-secondary text-xs font-bold shadow">Topic 2</span>
+              <span class="text-secondary">鴨長明<span class="text-base-content font-medium">について</span></span>
             </div>
-            <div class="flex flex-wrap items-baseline gap-1">
-              <span class="badge badge-outline badge-accent text-xs">card</span>
-              <span class="badge badge-outline badge-primary text-sm font-bold">badge</span>
-              <span class="badge badge-outline badge-warning text-[10px]">navbar</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="badge badge-outline badge-accent text-xs">方丈記</span>
+              <span class="badge badge-outline badge-primary text-xs">無常観</span>
+              <span class="badge badge-outline badge-warning text-xs">古典文学</span>
             </div>
           </li>
         </ul>
@@ -184,31 +191,21 @@
 
     <!-- 4. この授業で作ったもの -->
     <section id="works" class="space-y-4">
-      <h2 class="flex items-baseline gap-2 text-warning">
-        <span class="text-2xl">🛠️</span>
-        <span class="text-xs font-semibold">この授業で</span>
-        <span class="text-3xl font-black">作った</span>
-        <span class="text-lg font-bold">もの</span>
+      <h2 class="text-2xl font-bold flex items-center gap-2 text-warning">
+        <span>🛠️</span>
+        <span>この授業で作ったもの</span>
       </h2>
       <div class="card bg-gradient-to-br from-base-100 via-base-100 to-warning/10 border-2 border-warning/40 shadow-lg shadow-warning/10">
         <div class="card-body">
-          <div class="flex flex-wrap items-baseline gap-2 mb-2">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
             <span class="badge badge-warning text-xs font-bold text-warning-content shadow">第5回</span>
-            <span class="badge badge-outline badge-warning text-[11px] font-semibold">課題制作</span>
+            <span class="badge badge-outline badge-warning text-xs font-semibold">課題制作</span>
           </div>
-          <h3 class="card-title text-warning flex items-baseline gap-1">
-            <span class="text-2xl font-black">daisyUI</span>
-            <span class="text-xs font-normal text-base-content/80">の</span>
-            <span class="text-xl font-bold">自己紹介</span>
-            <span class="text-sm font-light text-base-content/70">カード</span>
+          <h3 class="card-title text-xl font-bold text-warning">
+            daisyUIの自己紹介カード
           </h3>
-          <p class="mt-1 leading-relaxed text-base-content/80">
-            <span class="text-base font-bold text-warning">daisyUI</span>
-            <span class="text-xs">の各種コンポーネントの基本構造を学び、</span>
-            <span class="text-sm font-semibold">カードUI</span>
-            <span class="text-xs">を組み合わせて作成した</span>
-            <span class="text-lg font-black text-base-content">プロフィールカード</span>
-            <span class="text-xs">です。</span>
+          <p class="text-sm mt-1 leading-relaxed text-base-content/80">
+            <span class="font-bold text-warning">daisyUI</span>の各種コンポーネントの基本構造を学び、<span class="font-bold">カードUI</span>を組み合わせて作成した<span class="font-bold text-base-content">プロフィールカード</span>です。
           </p>
         </div>
       </div>
@@ -218,10 +215,10 @@
 
   <!-- フッター -->
   <footer class="footer footer-center p-6 bg-base-100 text-base-content border-t border-accent/20 mt-12">
-    <aside class="flex items-baseline gap-1 text-accent">
-      <span class="text-xs">◎</span>
-      <span class="text-xl font-black">へっくしょん</span>
-      <span class="text-[10px] tracking-widest opacity-80">2026</span>
+    <aside class="flex items-center gap-1.5 text-sm font-bold text-accent">
+      <span>◎</span>
+      <span>へっくしょん</span>
+      <span class="text-xs font-normal opacity-80">2026</span>
     </aside>
   </footer>
 
